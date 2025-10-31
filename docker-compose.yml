@@ -1,0 +1,37 @@
+version: '3.13'
+services:
+ 
+  db_app:
+    build:
+      context: ./db_app
+      dockerfile: Dockerfile
+    container_name: dbapp4
+    ports:
+      - "5001:5001"
+
+    networks:
+      - mlapp4_net
+    
+
+  
+  web_app:
+    build:
+      context: ./web_app
+      dockerfile: Dockerfile
+    container_name: webapp4
+    ports:
+      - "5002:5002"
+    depends_on:
+      - db_app
+    networks:
+      - mlapp4_net
+    environment:
+      - DB_SERVICE_URL=http://db_app:5001/add_record
+      - DB_RECORDS_URL=http://db_app:5001/records
+
+
+
+
+networks:
+  mlapp4_net:
+    driver: bridge

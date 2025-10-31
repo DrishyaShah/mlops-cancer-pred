@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Breast Cancer Prediction</title>
+</head>
+<body>
+    <h2>Breast Cancer Classifier (SVC Model)</h2>
+    <p><strong>Served by instance:</strong> {{ instance_id }}</p>
+    <form method="post" action="/predict">
+        <label>Mean Radius:</label><br>
+        <input type="text" name="mean_radius" value="{{ values.mean_radius or '' }}" required><br><br>
+
+        <label>Mean Texture:</label><br>
+        <input type="text" name="mean_texture" value="{{ values.mean_texture or '' }}" required><br><br>
+
+        <label>Mean Perimeter:</label><br>
+        <input type="text" name="mean_perimeter" value="{{ values.mean_perimeter or '' }}" required><br><br>
+
+        <label>Mean Area:</label><br>
+        <input type="text" name="mean_area" value="{{ values.mean_area or '' }}" required><br><br>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <h3 style="color: green;">{{ prediction_text }}</h3>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('show_records') }}">View Stored Records</a>
+</body>
+</html>

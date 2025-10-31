@@ -1,0 +1,6 @@
+artifact_location: mlflow-artifacts:/578705728439935493
+creation_time: 1761884267281
+experiment_id: '578705728439935493'
+last_update_time: 1761884267281
+lifecycle_stage: active
+name: Breast_Cancer_SVC_Experiment

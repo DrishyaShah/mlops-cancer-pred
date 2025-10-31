@@ -1,0 +1,10 @@
+artifact_location: mlflow-artifacts:/578705728439935493/models/m-b881a317c6ad427a9cb8d4b310efa2d2/artifacts
+creation_timestamp: 1761884269404
+experiment_id: '578705728439935493'
+last_updated_timestamp: 1761884287157
+model_id: m-b881a317c6ad427a9cb8d4b310efa2d2
+model_type: ''
+name: svc_breast_cancer_model
+source_run_id: 5b0e2f200c6249a5b421d8ad5a6d4660
+status: 2
+status_message: null
